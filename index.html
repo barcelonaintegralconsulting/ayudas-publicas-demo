@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AYUDAS PÚBLICAS | Encuentra oportunidades</title>
+<style>
+:root {
+  --navy:#062E45;
+  --red:#C93640;
+  --blue:#85A9B3;
+  --orange:#FFB45F;
+  --cream:#E9EBDD;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--navy);
+  background:var(--cream);
+  line-height:1.6;
+}
+header {
+  background:var(--navy);
+  color:white;
+  padding:18px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.brand {font-size:22px;font-weight:800}
+nav a {color:white;text-decoration:none;margin-right:16px}
+.hero {
+  padding:75px 6%;
+  text-align:center;
+  background:linear-gradient(135deg,#062E45,#14516a);
+  color:white;
+}
+.hero h1 {font-size:clamp(32px,5vw,56px);margin:12px auto;max-width:850px}
+.hero p {font-size:19px;max-width:700px;margin:20px auto}
+.badge {
+  display:inline-block;
+  background:var(--orange);
+  color:var(--navy);
+  padding:6px 15px;
+  border-radius:30px;
+  font-weight:bold;
+}
+button,.button {
+  display:inline-block;
+  padding:14px 22px;
+  border:0;
+  border-radius:12px;
+  background:var(--red);
+  color:white;
+  cursor:pointer;
+  font-size:16px;
+  font-weight:bold;
+  text-decoration:none;
+  margin:5px;
+}
+button:hover,.button:hover {filter:brightness(.9)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
+  outline:3px solid var(--orange);
+  outline-offset:3px;
+}
+.secondary {background:var(--blue);color:var(--navy)}
+section {padding:45px 6%;max-width:1200px;margin:auto}
+h2 {font-size:30px}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;
+}
+.card {
+  background:white;
+  border-radius:18px;
+  padding:24px;
+  box-shadow:0 5px 20px #062e4515;
+}
+.card h3 {margin-top:0}
+input,select {
+  width:100%;
+  padding:13px;
+  margin:7px 0 15px;
+  border:1px solid #8b9ca3;
+  border-radius:10px;
+  font-size:16px;
+}
+label {font-weight:bold}
+.small {font-size:14px}
+.tag {
+  display:inline-block;
+  background:#e1edf0;
+  border-radius:20px;
+  padding:4px 10px;
+  font-size:13px;
+}
+footer {
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:28px;
+}
+footer a {color:white}
+#results {margin-top:20px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">AYUDAS PÚBLICAS</div>
+  <nav aria-label="Navegación principal">
+    <a href="#buscar">Buscar</a>
+    <a href="#orientacion">Orientación</a>
+    <a href="#proyecto">El proyecto</a>
+  </nav>
+</header>
+
+<main>
+<div class="hero">
+  <span class="badge">PROTOTIPO DEMOSTRATIVO</span>
+  <h1>Las ayudas que necesitas, más cerca de ti.</h1>
+  <p>Descubre oportunidades de apoyo económico y social sin tener que conocer todos los trámites administrativos.</p>
+  <a class="button" href="#buscar">Encontrar ayudas</a>
+  <a class="button secondary" href="#orientacion">No sé qué ayuda necesito</a>
+</div>
+
+<section id="buscar">
+  <h2>Encuentra lo que necesitas</h2>
+  <p>Explora ejemplos de cómo funcionará nuestro buscador de ayudas.</p>
+  <div class="card">
+    <label for="search">¿Qué estás buscando?</label>
+    <input id="search" placeholder="Ej. alquiler, empleo, becas...">
+
+    <label for="category">Categoría</label>
+    <select id="category">
+      <option value="">Todas las categorías</option>
+      <option>Vivienda</option>
+      <option>Empleo</option>
+      <option>Educación</option>
+      <option>Familias</option>
+      <option>Discapacidad</option>
+      <option>Empresas</option>
+    </select>
+
+    <button id="searchButton" type="button">Buscar ayudas</button>
+    <p class="small">Los resultados son ficticios y sirven exclusivamente para demostrar el funcionamiento.</p>
+  </div>
+  <div id="results" class="grid" aria-live="polite"></div>
+</section>
+
+<section id="orientacion">
+  <h2>No sé qué ayuda necesito</h2>
+  <p>Te ayudamos a empezar por tu situación, no por el nombre de una prestación.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>🏠 Vivienda</h3>
+      <p>Necesito ayuda para pagar el alquiler o mantener mi vivienda.</p>
+      <button type="button" data-category="Vivienda">Explorar</button>
+    </div>
+    <div class="card">
+      <h3>💼 Empleo</h3>
+      <p>Estoy buscando trabajo o necesito mejorar mis ingresos.</p>
+      <button type="button" data-category="Empleo">Explorar</button>
+    </div>
+    <div class="card">
+      <h3>🎓 Educación</h3>
+      <p>Necesito apoyo para estudiar o para la educación de mi familia.</p>
+      <button type="button" data-category="Educación">Explorar</button>
+    </div>
+  </div>
+</section>
+
+<section id="proyecto">
+  <h2>Una tecnología con propósito social</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Para ciudadanos</h3>
+      <p>Información sencilla, accesible y gratuita, sin registro obligatorio para buscar.</p>
+    </div>
+    <div class="card">
+      <h3>Para entidades sociales</h3>
+      <p>Una herramienta para facilitar la orientación y acompañamiento de las personas.</p>
+    </div>
+    <div class="card">
+      <h3>Para administraciones</h3>
+      <p>Una nueva vía para mejorar el descubrimiento y comprensión de las ayudas públicas.</p>
+    </div>
+    <div class="card">
+      <h3>Para inversores y colaboradores</h3>
+      <p>Un proyecto de innovación social con vocación de cobertura nacional y desarrollo sostenible.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <strong>AYUDAS PÚBLICAS</strong>
+  <p>Prototipo de demostración. No constituye un catálogo de convocatorias vigentes ni confirma derechos a prestaciones.</p>
+</footer>
+
+<script>
+const aids = [
+  {title:"Apoyo al alquiler de vivienda",category:"Vivienda",description:"Ejemplo de orientación para personas con dificultades para pagar el alquiler."},
+  {title:"Apoyo para búsqueda de empleo",category:"Empleo",description:"Ejemplo de recursos de formación y orientación laboral."},
+  {title:"Beca de estudios",category:"Educación",description:"Ejemplo de apoyo para gastos relacionados con la educación."},
+  {title:"Apoyo
