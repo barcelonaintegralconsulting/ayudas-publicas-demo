@@ -334,5 +334,463 @@ document.querySelectorAll("[data-category]").forEach(button => {
 
 render();
 </script>
+<style>
+.demo-extra {
+  padding: 45px 6%;
+  max-width: 1200px;
+  margin: auto;
+}
+.demo-extra .panel {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  margin: 20px 0;
+  box-shadow: 0 5px 20px #062e4515;
+}
+.demo-extra .notice {
+  background: #fff0d7;
+  border-left: 5px solid #C93640;
+  padding: 15px;
+  border-radius: 8px;
+}
+.demo-extra .item {
+  border-bottom: 1px solid #ddd;
+  padding: 15px 0;
+}
+.demo-extra button {
+  background: #062E45;
+}
+.demo-extra button:hover {
+  background: #C93640;
+}
+.demo-extra button:focus-visible {
+  outline: 3px solid #FFB45F;
+  outline-offset: 3px;
+}
+.demo-extra label {
+  display: block;
+  margin-top: 12px;
+}
+.demo-extra .check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 12px 0;
+}
+.demo-extra .check input {
+  width: auto;
+  margin: 6px 0;
+}
+.favorite-button {
+  background: #062E45;
+}
+</style>
+
+<script>
+(function () {
+  "use strict";
+
+  const extra = document.createElement("section");
+  extra.className = "demo-extra";
+  extra.id = "demo-avanzada";
+
+  extra.innerHTML = `
+    <h2>Descubre ayudas para tu situación</h2>
+    <p>
+      Responde tres preguntas sencillas.
+      No necesitas registrarte.
+    </p>
+
+    <div class="panel">
+      <h3>Búsqueda guiada</h3>
+
+      <label for="demo-territorio">
+        1. ¿Dónde resides?
+      </label>
+      <select id="demo-territorio">
+        <option value="">Selecciona tu territorio</option>
+        <option>Andalucía</option>
+        <option>Aragón</option>
+        <option>Asturias</option>
+        <option>Illes Balears</option>
+        <option>Canarias</option>
+        <option>Cantabria</option>
+        <option>Castilla-La Mancha</option>
+        <option>Castilla y León</option>
+        <option>Cataluña</option>
+        <option>Comunitat Valenciana</option>
+        <option>Extremadura</option>
+        <option>Galicia</option>
+        <option>Comunidad de Madrid</option>
+        <option>Región de Murcia</option>
+        <option>Navarra</option>
+        <option>País Vasco</option>
+        <option>La Rioja</option>
+        <option>Ceuta</option>
+        <option>Melilla</option>
+      </select>
+
+      <label for="demo-necesidad">
+        2. ¿Qué necesitas?
+      </label>
+      <select id="demo-necesidad">
+        <option value="">Selecciona una necesidad</option>
+        <option value="Vivienda">Vivienda</option>
+        <option value="Empleo">Empleo</option>
+        <option value="Educación">Educación</option>
+        <option value="Familias">Familias</option>
+        <option value="Discapacidad">Discapacidad</option>
+        <option value="Empresas">Autónomos y empresas</option>
+      </select>
+
+      <label for="demo-situacion">
+        3. ¿Cuál es tu situación?
+      </label>
+      <select id="demo-situacion">
+        <option value="">Prefiero no indicarlo</option>
+        <option>Estoy trabajando</option>
+        <option>Estoy desempleado</option>
+        <option>Soy estudiante</option>
+        <option>Tengo personas a cargo</option>
+        <option>Soy autónomo</option>
+        <option>Otra situación</option>
+      </select>
+
+      <button type="button" id="demo-buscar">
+        Ver ayudas orientativas
+      </button>
+
+      <p id="demo-guia-resultado"
+         aria-live="polite"></p>
+
+      <p class="small">
+        Demostración: el territorio y la situación
+        todavía no verifican requisitos legales.
+      </p>
+    </div>
+
+    <h2 id="demo-favoritos">Mis favoritos</h2>
+
+    <div class="panel">
+      <p>
+        Guarda ejemplos desde las tarjetas del buscador.
+      </p>
+      <div id="demo-lista-favoritos"
+           aria-live="polite"></div>
+    </div>
+
+    <h2>Mi plan de ayudas</h2>
+
+    <div class="panel">
+      <p>
+        Organiza los ejemplos que te interesan.
+      </p>
+
+      <div id="demo-plan"></div>
+
+      <h3>Preparación de documentación</h3>
+
+      <p class="small">
+        Lista ilustrativa. No representa
+        requisitos de una convocatoria real.
+      </p>
+
+      <div id="demo-documentos"></div>
+
+      <p id="demo-progreso"
+         aria-live="polite"></p>
+
+      <button type="button" id="demo-reiniciar">
+        Reiniciar lista
+      </button>
+    </div>
+
+    <h2>¿Cómo solicitar una ayuda?</h2>
+
+    <div class="panel">
+      <ol>
+        <li>Consulta la convocatoria oficial.</li>
+        <li>Comprueba requisitos y plazos.</li>
+        <li>Prepara la documentación exigida.</li>
+        <li>Accede al trámite oficial.</li>
+        <li>Presenta la solicitud ante la administración.</li>
+        <li>Conserva el justificante de presentación.</li>
+      </ol>
+
+      <div class="notice">
+        Esta demostración no tramita solicitudes,
+        no confirma derechos y no sustituye
+        la información oficial.
+      </div>
+    </div>
+
+    <h2>Colabora con AYUDAS PÚBLICAS</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Administraciones públicas</h3>
+        <p>
+          Facilitar el descubrimiento de ayudas
+          y mejorar el acceso a la información.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Entidades sociales</h3>
+        <p>
+          Apoyar la orientación de personas
+          que necesitan recursos públicos.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Fundaciones e inversores</h3>
+        <p>
+          Explorar colaboraciones para desarrollar
+          tecnología de impacto social.
+        </p>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("proyecto")
+    .before(extra);
+
+  const storageKey = "ayudas-demo-favoritos-v1";
+  const docsKey = "ayudas-demo-documentos-v1";
+
+  function readSaved(key) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key));
+      return Array.isArray(value) ? value : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function save(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // La demo sigue funcionando sin almacenamiento.
+    }
+  }
+
+  const validTitles = aids.map(a => a.title);
+
+  let favorites = readSaved(storageKey)
+    .filter(title => validTitles.includes(title));
+
+  const documentNames = [
+    "Comprobar requisitos oficiales",
+    "Comprobar el plazo de solicitud",
+    "Identificar documentos necesarios",
+    "Localizar el trámite oficial",
+    "Revisar las instrucciones de presentación"
+  ];
+
+  let completed = readSaved(docsKey)
+    .filter(name => documentNames.includes(name));
+
+  const favoriteList =
+    document.getElementById("demo-lista-favoritos");
+
+  const plan = document.getElementById("demo-plan");
+
+  function refreshFavorites() {
+    favoriteList.replaceChildren();
+    plan.replaceChildren();
+
+    if (!favorites.length) {
+      favoriteList.textContent =
+        "Todavía no has guardado ningún ejemplo.";
+
+      plan.textContent =
+        "Guarda una ayuda para incorporarla a tu plan.";
+      return;
+    }
+
+    favorites.forEach(title => {
+      const aid = aids.find(a => a.title === title);
+      if (!aid) return;
+
+      const row = document.createElement("div");
+      row.className = "item";
+
+      const name = document.createElement("strong");
+      name.textContent = title;
+
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.textContent = "Quitar";
+      remove.setAttribute(
+        "aria-label", "Quitar de favoritos: " + title
+      );
+
+      remove.addEventListener("click", () => {
+        favorites = favorites.filter(x => x !== title);
+        save(storageKey, favorites);
+        refreshFavorites();
+        decorateCards();
+      });
+
+      row.append(name, document.createElement("br"), remove);
+      favoriteList.appendChild(row);
+
+      const step = document.createElement("p");
+      step.textContent =
+        "• " + title +
+        ": consultar requisitos y convocatoria oficial.";
+      plan.appendChild(step);
+    });
+  }
+
+  function toggleFavorite(title) {
+    if (favorites.includes(title)) {
+      favorites = favorites.filter(x => x !== title);
+    } else {
+      favorites.push(title);
+    }
+
+    save(storageKey, favorites);
+    refreshFavorites();
+    decorateCards();
+  }
+
+  function decorateCards() {
+    document.querySelectorAll("#results article.card")
+      .forEach(card => {
+        const title = card.querySelector("h3")?.textContent;
+        if (!validTitles.includes(title)) return;
+
+        let button =
+          card.querySelector(".favorite-button");
+
+        if (!button) {
+          button = document.createElement("button");
+          button.type = "button";
+          button.className = "favorite-button";
+
+          button.addEventListener("click", () => {
+            toggleFavorite(title);
+          });
+
+          card.appendChild(button);
+        }
+
+        const saved = favorites.includes(title);
+
+        button.textContent = saved
+          ? "♥ Quitar de favoritos"
+          : "♡ Guardar en favoritos";
+
+        button.setAttribute("aria-pressed", String(saved));
+      });
+  }
+
+  const resultsContainer =
+    document.getElementById("results");
+
+  const observer = new MutationObserver(() => {
+    decorateCards();
+  });
+
+  observer.observe(resultsContainer, {
+    childList: true
+  });
+
+  document.getElementById("demo-buscar")
+    .addEventListener("click", () => {
+      const territory =
+        document.getElementById("demo-territorio").value;
+
+      const need =
+        document.getElementById("demo-necesidad").value;
+
+      const situation =
+        document.getElementById("demo-situacion").value;
+
+      const message =
+        document.getElementById("demo-guia-resultado");
+
+      if (!territory || !need) {
+        message.textContent =
+          "Selecciona un territorio y una necesidad.";
+        return;
+      }
+
+      category.value = need;
+      search.value = "";
+      render();
+
+      message.textContent =
+        "Mostramos ejemplos de " + need +
+        " para ilustrar una búsqueda desde " +
+        territory +
+        ". La situación indicada no determina elegibilidad." +
+        (situation
+          ? " Situación seleccionada: " + situation + "."
+          : "");
+
+      document.getElementById("buscar")
+        .scrollIntoView({ behavior: "smooth" });
+    });
+
+  const docsContainer =
+    document.getElementById("demo-documentos");
+
+  function renderDocuments() {
+    docsContainer.replaceChildren();
+
+    documentNames.forEach((name, index) => {
+      const label = document.createElement("label");
+      label.className = "check";
+
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.id = "demo-doc-" + index;
+      input.checked = completed.includes(name);
+
+      input.addEventListener("change", () => {
+        completed = documentNames.filter((item, i) => {
+          const box =
+            document.getElementById("demo-doc-" + i);
+          return box.checked;
+        });
+
+        save(docsKey, completed);
+        updateProgress();
+      });
+
+      const text = document.createElement("span");
+      text.textContent = name;
+
+      label.append(input, text);
+      docsContainer.appendChild(label);
+    });
+
+    updateProgress();
+  }
+
+  function updateProgress() {
+    document.getElementById("demo-progreso")
+      .textContent =
+        completed.length + " de " +
+        documentNames.length +
+        " pasos marcados.";
+  }
+
+  document.getElementById("demo-reiniciar")
+    .addEventListener("click", () => {
+      completed = [];
+      save(docsKey, completed);
+      renderDocuments();
+    });
+
+  refreshFavorites();
+  renderDocuments();
+  decorateCards();
+})();
+</script>
 </body>
 </html>
