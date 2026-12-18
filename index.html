@@ -252,7 +252,69 @@ function render() {
     note.className = "small";
     note.textContent = "Cuantía, requisitos y plazos: pendientes de verificación en una convocatoria real.";
 
-    card.append(tag,title,description,note);
+  const details = document.createElement("details");
+const heading = document.createElement("summary");
+
+heading.textContent = "Ver ficha detallada";
+heading.style.cursor = "pointer";
+heading.style.fontWeight = "bold";
+heading.style.padding = "12px 0";
+
+const info = {
+  Vivienda: [
+    "Personas o familias con dificultades para pagar el alquiler.",
+    "Residencia, ingresos y condiciones del contrato.",
+    "Contrato de alquiler y justificantes económicos."
+  ],
+  Empleo: [
+    "Personas que buscan empleo.",
+    "Situación laboral y condiciones del programa.",
+    "Identificación y acreditación laboral."
+  ],
+  Educación: [
+    "Estudiantes y familias.",
+    "Matrícula y requisitos académicos o económicos.",
+    "Justificantes académicos."
+  ],
+  Familias: [
+    "Familias con menores.",
+    "Composición familiar y situación económica.",
+    "Documentación familiar."
+  ],
+  Discapacidad: [
+    "Personas con discapacidad.",
+    "Condiciones específicas del programa.",
+    "Acreditaciones correspondientes."
+  ],
+  Empresas: [
+    "Autónomos y pequeñas empresas.",
+    "Actividad económica y requisitos del programa.",
+    "Documentación empresarial."
+  ]
+};
+
+const [target,requirements,documents] = info[a.category];
+
+const content = document.createElement("div");
+
+[
+  ["Destinatarios",target],
+  ["Requisitos orientativos",requirements],
+  ["Documentación orientativa",documents],
+  ["Cuantía","Dependerá de la convocatoria real."],
+  ["Plazo","No establecido: ejemplo ficticio."],
+  ["Cómo solicitarla","Se indicará el trámite oficial cuando exista una convocatoria verificada."],
+  ["Fuente oficial","No disponible: registro ficticio."]
+].forEach(([label,value]) => {
+  const p = document.createElement("p");
+  const strong = document.createElement("strong");
+  strong.textContent = label + ": ";
+  p.append(strong,document.createTextNode(value));
+  content.appendChild(p);
+});
+
+details.append(heading,content);
+card.append(tag,title,description,note,details);
     results.appendChild(card);
   });
 }
