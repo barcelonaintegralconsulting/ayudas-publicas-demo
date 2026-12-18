@@ -207,4 +207,70 @@ const aids = [
   {title:"Apoyo al alquiler de vivienda",category:"Vivienda",description:"Ejemplo de orientación para personas con dificultades para pagar el alquiler."},
   {title:"Apoyo para búsqueda de empleo",category:"Empleo",description:"Ejemplo de recursos de formación y orientación laboral."},
   {title:"Beca de estudios",category:"Educación",description:"Ejemplo de apoyo para gastos relacionados con la educación."},
-  {title:"Apoyo
+  {title:"Apoyo a familias con menores",category:"Familias",description:"Ejemplo de ayudas dirigidas a necesidades familiares."},
+  {title:"Apoyo a personas con discapacidad",category:"Discapacidad",description:"Ejemplo de recursos para mejorar la autonomía personal."},
+  {title:"Apoyo a pequeños negocios",category:"Empresas",description:"Ejemplo de programas dirigidos a personas autónomas y pequeñas empresas."}
+];
+
+const results = document.getElementById("results");
+const search = document.getElementById("search");
+const category = document.getElementById("category");
+
+function render() {
+  const term = search.value.trim().toLocaleLowerCase("es");
+  const selected = category.value;
+  const filtered = aids.filter(a =>
+    (!selected || a.category === selected) &&
+    (!term || (a.title+" "+a.description+" "+a.category)
+      .toLocaleLowerCase("es").includes(term))
+  );
+
+  results.replaceChildren();
+
+  if (!filtered.length) {
+    const message = document.createElement("p");
+    message.textContent = "No hay ejemplos para esta búsqueda. Prueba otra categoría.";
+    results.appendChild(message);
+    return;
+  }
+
+  filtered.forEach(a => {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = "Ejemplo ficticio · " + a.category;
+
+    const title = document.createElement("h3");
+    title.textContent = a.title;
+
+    const description = document.createElement("p");
+    description.textContent = a.description;
+
+    const note = document.createElement("p");
+    note.className = "small";
+    note.textContent = "Cuantía, requisitos y plazos: pendientes de verificación en una convocatoria real.";
+
+    card.append(tag,title,description,note);
+    results.appendChild(card);
+  });
+}
+
+document.getElementById("searchButton").addEventListener("click",render);
+search.addEventListener("input",render);
+category.addEventListener("change",render);
+
+document.querySelectorAll("[data-category]").forEach(button => {
+  button.addEventListener("click",() => {
+    category.value = button.dataset.category;
+    search.value = "";
+    render();
+    document.getElementById("buscar").scrollIntoView({behavior:"smooth"});
+  });
+});
+
+render();
+</script>
+</body>
+</html>
