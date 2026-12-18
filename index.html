@@ -792,5 +792,261 @@ render();
   decorateCards();
 })();
 </script>
+  <style>
+/* AYUDAS PÚBLICAS · Mejora visual y accesibilidad */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-size: 17px;
+}
+
+header {
+  position: relative;
+  gap: 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  background: #E9EBDD;
+  border-radius: 12px;
+  padding: 4px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+nav a {
+  display: inline-block;
+  padding: 10px;
+  margin: 0;
+  border-radius: 8px;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  background: #24536b;
+}
+
+.hero {
+  padding: 85px 6%;
+}
+
+.hero p {
+  line-height: 1.7;
+}
+
+.card {
+  border: 1px solid #d9e3e5;
+  transition: box-shadow .2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 10px 28px #062e4525;
+}
+
+.card details {
+  border-top: 1px solid #d9e3e5;
+  margin-top: 15px;
+  padding-top: 12px;
+}
+
+.card summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button,
+.button {
+  min-height: 48px;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #C93640;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  background: white;
+  color: #062E45;
+  padding: 12px;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.institutional-banner {
+  background: #062E45;
+  color: white;
+  padding: 40px 6%;
+  border-radius: 20px;
+  margin: 25px auto;
+}
+
+.institutional-banner h2 {
+  color: white;
+}
+
+@media (max-width: 650px) {
+  header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .brand {
+    justify-content: center;
+    text-align: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+
+  nav a {
+    font-size: 15px;
+  }
+
+  .hero {
+    padding: 48px 6%;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .hero p {
+    font-size: 17px;
+  }
+
+  section,
+  .demo-extra {
+    padding: 30px 5%;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  button,
+  .button {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .card {
+    transition: none;
+  }
+}
+</style>
+
+<script>
+(function () {
+  "use strict";
+
+  // Incorporar el logotipo corporativo
+  const brand = document.querySelector(".brand");
+
+  if (brand && !brand.querySelector("img")) {
+    const logo = document.createElement("img");
+    logo.src = "TWITTER_2A.jpg";
+    logo.alt = "";
+    logo.width = 56;
+    logo.height = 56;
+    brand.prepend(logo);
+  }
+
+  // Acceso rápido al contenido principal
+  const main = document.querySelector("main");
+
+  if (main) {
+    main.id = "contenido-principal";
+
+    const skip = document.createElement("a");
+    skip.href = "#contenido-principal";
+    skip.className = "skip-link";
+    skip.textContent = "Saltar al contenido principal";
+
+    document.body.prepend(skip);
+  }
+
+  // Mejorar navegación
+  const nav = document.querySelector("header nav");
+
+  if (nav) {
+    const links = [
+      ["#demo-avanzada", "Búsqueda guiada"],
+      ["#demo-favoritos", "Favoritos"]
+    ];
+
+    links.forEach(([href, text]) => {
+      if (!nav.querySelector('a[href="' + href + '"]')) {
+        const link = document.createElement("a");
+        link.href = href;
+        link.textContent = text;
+        nav.appendChild(link);
+      }
+    });
+  }
+
+  // Presentación institucional
+  const project = document.getElementById("proyecto");
+
+  if (project && !document.getElementById("presentacion")) {
+    const section = document.createElement("section");
+    section.id = "presentacion";
+    section.className = "institutional-banner";
+
+    const title = document.createElement("h2");
+    title.textContent =
+      "Tecnología para acercar las ayudas a las personas";
+
+    const description = document.createElement("p");
+    description.textContent =
+      "AYUDAS PÚBLICAS es un proyecto de innovación social " +
+      "que busca facilitar el descubrimiento y la comprensión " +
+      "de prestaciones y subvenciones públicas en España.";
+
+    const status = document.createElement("p");
+    status.textContent =
+      "Proyecto en desarrollo. La demo utiliza ejemplos " +
+      "ficticios y no representa un catálogo operativo.";
+
+    section.append(title, description, status);
+    project.after(section);
+  }
+})();
+</script>
 </body>
 </html>
